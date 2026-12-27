@@ -2,6 +2,8 @@
 
 [English](#english) | [中文](#chinese)
 
+![ScratchPad overview](docs/images/overview.png)
+
 ---
 
 <a id="english"></a>
@@ -22,6 +24,21 @@ Forked from [Jingyuan-Zheng/TextTray](https://github.com/Jingyuan-Zheng/TextTray
 ### Download
 
 Download `ScratchPad.zip` from [Releases](https://github.com/LeonAhh/ScratchPad/releases), unzip, drag to `/Applications/`.
+
+### Launch From Shortcuts
+
+Use a Shortcuts "Run Shell Script" action:
+
+```bash
+open -n "/Applications/ScratchPad.app"
+```
+
+You can also pass text directly (`--clipboard` is the default, and `--text "..."` takes literal text):
+
+```bash
+APP="/Applications/ScratchPad.app"
+printf '%s' "$SHORTCUT_INPUT" | "$APP/Contents/MacOS/ScratchPad" --stdin
+```
 
 ### Build
 
@@ -55,6 +72,21 @@ macOS 极简临时文本托盘 — 快速查看、编辑、清理和保存剪贴
 ### 下载
 
 从 [Releases](https://github.com/LeonAhh/ScratchPad/releases) 下载 `ScratchPad.zip`，解压后拖入 `/Applications/`。
+
+### 从快捷指令启动
+
+在「快捷指令」里用「运行 Shell 脚本」动作：
+
+```bash
+open -n "/Applications/ScratchPad.app"
+```
+
+也可以直接传入文字（默认读剪贴板，`--text "..."` 可传字面文字）：
+
+```bash
+APP="/Applications/ScratchPad.app"
+printf '%s' "$SHORTCUT_INPUT" | "$APP/Contents/MacOS/ScratchPad" --stdin
+```
 
 ### 构建
 

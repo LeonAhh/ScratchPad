@@ -1094,11 +1094,31 @@ final class ScratchPadApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NS
     }
 
     @objc private func showAbout() {
-        let alert = NSAlert()
-        alert.messageText = tr("about")
-        alert.informativeText = "ScratchPad — a temporary text tray. It does not save text, track clipboard history, or modify the system clipboard unless you explicitly copy."
-        alert.addButton(withTitle: tr("ok"))
-        alert.runModal()
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: aboutCredits()])
+    }
+
+    private func aboutCredits() -> NSAttributedString {
+        let repositoryURL = URL(string: "https://github.com/LeonAhh/ScratchPad")!
+        let upstreamURL = URL(string: "https://github.com/Jingyuan-Zheng/TextTray")!
+        let licenseURL = URL(string: "https://github.com/LeonAhh/ScratchPad/blob/main/LICENSE")!
+        let authorTitle = language == .chinese ? "作者：LeonAhh" : "Created by LeonAhh"
+        let repositoryTitle = language == .chinese ? "GitHub 仓库" : "GitHub Repository"
+        let upstreamTitle = language == .chinese ? "基于 Text Tray（Jingyuan Zheng）" : "Based on Text Tray by Jingyuan Zheng"
+        let openSourceTitle = language == .chinese ? "开源项目 · MIT 许可证" : "Open source · MIT License"
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.alignment = .center
+        let credits = NSMutableAttributedString(
+            string: "\(authorTitle)\n\n\(repositoryTitle)\n\(upstreamTitle)\n\n\(openSourceTitle)",
+            attributes: [
+                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                .paragraphStyle: paragraphStyle
+            ]
+        )
+        let text = credits.string as NSString
+        credits.addAttribute(.link, value: repositoryURL, range: text.range(of: repositoryTitle))
+        credits.addAttribute(.link, value: upstreamURL, range: text.range(of: upstreamTitle))
+        credits.addAttribute(.link, value: licenseURL, range: text.range(of: openSourceTitle))
+        return credits
     }
 
     @objc private func showPreferences() {
